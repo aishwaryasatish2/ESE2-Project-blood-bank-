@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Bank Management</title>
+  <link rel="stylesheet" href="cssese.css">
+</head>
+<body>
+  <header>
+    <h1>Blood Bank Management</h1>
+    <nav>
+      <a href="#" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('donorForm')">Register Donor</a>
+      <a href="#" onclick="showSection('donorList')">View Donors</a>
+      <a href="#" onclick="showSection('requestForm')">Request Blood</a>
+      <a href="#" onclick="showSection('infoFrame')">More Info</a>
+    </nav>
+  </header>
+
+  <section id="home" class="active">
+    <div class="home-container">
+      <div class="home-text">
+        <h2>Welcome to Blood Bank</h2>
+        <p>Register donors, manage blood inventory, and request blood units with ease. Your blood can save lives!</p>
+        <button class="btn" onclick="showSection('whyDonate')">Why You Should Donate</button>
+        <button class="btn" onclick="showSection('eligibility')">Check Your Eligibility</button>
+      </div>
+      <div class="home-images">
+        <img src="https://www.centurypa.com/images/blog/Blood%20donation.jpg" alt="Blood Donation Icon">
+        <img src="https://northcentralsurgical.com/wp-content/uploads/2025/06/Transforming-Lives-The-Powerful-Impact-of-Donating-Blood--2000x1000.jpeg" alt="Blood Donation Icon">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqch0tGEvXNFvjdZcs9dWQCn2hDSaticfb_fJkHQlfHGrzaEaNotlMNOCZ5rkqsYsOyRI&usqp=CAU" alt="Blood Bag Icon">
+      </div>
+    </div>
+  </section>
+
+  <section id="whyDonate">
+    <h2>Why You Should Donate Blood</h2>
+    <ul>
+      <li>Save lives by helping patients in need.</li>
+      <li>Promotes healthy blood circulation in donors.</li>
+      <li>Reduces harmful iron stores in the body.</li>
+      <li>Every donation can save up to 3 lives!</li>
+    </ul>
+  </section>
+
+  <section id="eligibility">
+    <h2>Check Your Eligibility</h2>
+    <p>To donate blood, you must meet these requirements:</p>
+    <ul>
+      <li>Age between 18–65 years</li>
+      <li>Weight above 50 kg</li>
+      <li>Healthy and not suffering from major illnesses</li>
+      <li>Not donated blood in the last 3 months</li>
+    </ul>
+  </section>
+
+  <section id="donorForm">
+    <h2>Register Donor</h2>
+    <form id="addDonorForm">
+      <label>Name:</label>
+      <input type="text" id="name" required>
+      
+      <label>Age:</label>
+      <input type="number" id="age" required min="18">
+      
+      <label>Blood Group:</label>
+      <select id="blood_group" required>
+        <option value="">Select</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>AB+</option><option>AB-</option>
+        <option>O+</option><option>O-</option>
+      </select>
+
+      <label>Contact:</label>
+      <input type="text" id="contact" required>
+
+      <button type="submit" class="btn">Add Donor</button>
+    </form>
+  </section>
+
+  <section id="donorList">
+    <h2>Registered Donors</h2>
+    <label>Filter by Blood Group:</label>
+    <select id="filterGroup" onchange="filterDonors()">
+      <option value="">All</option>
+      <option>A+</option><option>A-</option>
+      <option>B+</option><option>B-</option>
+      <option>AB+</option><option>AB-</option>
+      <option>O+</option><option>O-</option>
+    </select>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th><th>Age</th><th>Blood</th><th>Contact</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="donorTable"></tbody>
+    </table>
+  </section>
+
+  <section id="requestForm">
+    <h2>Request Blood</h2>
+    <form id="bloodRequestForm">
+      <label>Patient Name:</label>
+      <input type="text" id="patient" required>
+      
+      <label>Required Blood Group:</label>
+      <select id="req_blood" required>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>AB+</option><option>AB-</option>
+        <option>O+</option><option>O-</option>
+      </select>
+
+      <label>Units Needed:</label>
+      <input type="number" id="units" required min="1">
+
+      <button type="submit" class="btn">Submit Request</button>
+    </form>
+    <div id="requestResult"></div>
+  </section>
+
+  <section id="infoFrame">
+    <h2>Learn More About Blood Donation</h2>
+    <iframe src="https://www.redcrossblood.org/donate-blood/blood-donation-process/before-during-after.html" 
+            width="100%" height="500" 
+            style="border:1px solid #ccc; border-radius:8px;">
+    </iframe>
+  </section>
+
+  <footer>
+    <p>© 2025 Blood Bank </p>
+  </footer>
+
+  <script src="javaese.js"></script>
+</body>
+</html>
